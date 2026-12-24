@@ -128,3 +128,23 @@
     @apply font-sans;
   }
 }
+
+
+:root {
+  --background: #fff9f2;
+  --foreground: #2b1d1a;
+  --primary: #7a1f3d;
+  --primary-foreground: #ffffff;
+  --ring: #7a1f3d;
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta);
+  --font-heading: var(--font-fraunces);
+}
+
+@layer base {
+  h1, h2, h3 {
+    font-family: var(--font-fraunces), serif;
+  }
+}
