@@ -1,12 +1,15 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 
 export function Footer() {
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className="mx-auto grid max-w-6xl gap-8 p-8 md:grid-cols-4">
         <div>
-          <h2 className="text-2xl font-bold">CaterSync</h2>
-          <p className="mt-2 text-sm">Plan, book and manage event catering in one place.</p>
+          <Link href="/" aria-label="CaterSync Home" className="inline-flex">
+            <BrandLogo variant="onDark" />
+          </Link>
+          <p className="mt-3 text-sm">Plan, book and manage event catering in one place.</p>
         </div>
         <div className="flex flex-col gap-2">
           <Link href="/packages">Services</Link>
@@ -15,7 +18,7 @@ export function Footer() {
         </div>
         <div className="flex flex-col gap-2 text-sm">
           <p>Chattogram, Bangladesh</p>
-          <a href="mailto:hello@catersync.example">hello@catersync.example</a>
+          <a href="mailto:murad@gmail.com">murad@gmail.com</a>
           <a href="https://x.com" target="_blank" rel="noreferrer">𝕏</a>
           <a href="https://facebook.com" target="_blank" rel="noreferrer">Facebook</a>
         </div>
@@ -25,7 +28,7 @@ export function Footer() {
           <button type="button" className="mt-2 rounded-lg border px-4 py-2">Subscribe</button>
         </div>
       </div>
-      <p className="border-t border-white/20 p-4 text-center text-sm">© {new Date().getFullYear()} CaterSync. All rights reserved.</p>
+      <p className="border-t border-white/20 p-4 text-center text-sm">© 2026 CaterSync. All rights reserved.</p>
     </footer>
   );
 }

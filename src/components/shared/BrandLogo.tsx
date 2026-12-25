@@ -4,16 +4,28 @@ import { motion } from "motion/react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function BrandLogo() {
+type BrandLogoProps = {
+  variant?: "default" | "onDark";
+};
+
+export function BrandLogo({ variant = "default" }: BrandLogoProps) {
+  const isOnDark = variant === "onDark";
+
   return (
     <motion.span
       initial="rest"
       animate="rest"
       whileHover="hover"
-      className="group inline-flex select-none items-center gap-2.5 text-primary"
+      className={`group inline-flex select-none items-center gap-2.5 ${
+        isOnDark ? "text-primary-foreground" : "text-primary"
+      }`}
     >
       {/* Solid emblem: serving cloche */}
-      <span className="grid size-10 place-items-center rounded-full bg-primary text-white shadow-sm">
+      <span
+        className={`grid size-10 place-items-center rounded-full shadow-sm ${
+          isOnDark ? "bg-white text-primary" : "bg-primary text-white"
+        }`}
+      >
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -34,8 +46,7 @@ export function BrandLogo() {
         </svg>
       </span>
 
-      
-            {/* Wordmark */}
+      {/* Wordmark */}
       <span className="flex flex-col pt-1 leading-none">
         <span className="font-serif text-[23px] font-bold tracking-tight">
           Cate
@@ -56,7 +67,11 @@ export function BrandLogo() {
           </span>
           <span className="font-normal">Sync</span>
         </span>
-        <span className="mt-1 h-[1.5px] w-0 bg-primary transition-all duration-300 ease-out group-hover:w-full" />
+        <span
+          className={`mt-1 h-[1.5px] w-0 transition-all duration-300 ease-out group-hover:w-full ${
+            isOnDark ? "bg-white" : "bg-primary"
+          }`}
+        />
       </span>
     </motion.span>
   );
