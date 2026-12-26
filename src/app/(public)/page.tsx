@@ -26,6 +26,8 @@ export default async function HomePage() {
         getData<Category>("categories"),
     ]);
 
+    const reviews = await getData<{ _id: string; name: string; rating: number; comment: string }>("reviews");
+
     return (
         <>
             <section className="relative overflow-hidden border-b bg-background">
@@ -129,6 +131,22 @@ export default async function HomePage() {
                     </ul>
                 </Reveal>
             </section>
+
+
+            {reviews && reviews.length > 0 && (
+                <section className={section}>
+                    <h2 className={title}>What Customers Say</h2>
+                    <div className="grid gap-4 md:grid-cols-3">
+                        {reviews.map((r) => (
+                            <blockquote key={r._id} className="rounded-xl border bg-white p-5">
+                                <p>{"★".repeat(r.rating)}</p>
+                                <p>{r.comment}</p>
+                                <footer className="font-semibold">{r.name}</footer>
+                            </blockquote>
+                        ))}
+                    </div>
+                </section>
+            )}
 
             <section className={`${section} text-center`}>
                 <h2 className={title}>Run a catering business?</h2>

@@ -24,7 +24,7 @@ export function Navbar() {
     async function logout() {
         setOpen(false);
         await authClient.signOut();
-        router.push("/");
+        window.location.assign("/login");
     }
 
     return (

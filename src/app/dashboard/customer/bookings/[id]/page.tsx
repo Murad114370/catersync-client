@@ -4,6 +4,8 @@ import { useParams } from "next/navigation";
 import { useRef } from "react";
 import { toast } from "sonner";
 import type { Booking } from "@/features/bookings/types";
+import { PayButton } from "@/features/payments/PayButton"; // <-- ১. এখানে import করুন
+import { ReviewForm } from "@/features/reviews/ReviewForm"; // <-- ১. এখানে import করুন
 import { useApi } from "@/hooks/useApi";
 import { api } from "@/lib/api";
 
@@ -57,6 +59,15 @@ export default function BookingDetails() {
           Cancel Booking
         </button>
       )}
+
+      {/* ২. ঠিক এখানে (<dialog> এর উপরে) বসান */}
+      {b.status === "completed" && (
+        <>
+          {b.paymentStatus !== "paid" && <PayButton bookingId={id} />}
+          <ReviewForm bookingId={id} />
+        </>
+      )}
+
       <dialog ref={dialog} className="m-auto rounded-xl p-6 backdrop:bg-black/50">
         <p className="mb-4">Cancel this booking request?</p>
         <div className="flex gap-3">

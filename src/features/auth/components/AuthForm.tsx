@@ -22,11 +22,11 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
 
     const { error } = isRegister
       ? await authClient.signUp.email({
-          name: String(form.get("name")),
-          email,
-          password,
-          image: String(form.get("image")) || undefined,
-        })
+        name: String(form.get("name")),
+        email,
+        password,
+        image: String(form.get("image")) || undefined,
+      })
       : await authClient.signIn.email({ email, password });
 
     setLoading(false);
@@ -35,7 +35,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       return;
     }
     toast.success(isRegister ? "Account created" : "Welcome back");
-    router.push("/dashboard");
+    window.location.assign("/dashboard");
   }
 
   async function handleGoogle() {

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BookButton } from "@/features/bookings/BookButton";
+
 import type { Package } from "@/features/packages/types";
 
 type Details = Package & {
@@ -27,9 +29,7 @@ export default async function PackageDetails({ params }: { params: Promise<{ id:
         <h1 className="text-3xl font-bold">{item.name}</h1>
         <p>{item.description}</p>
         <p className="text-xl font-semibold">৳{item.pricePerPerson} / person · Minimum {item.minGuests} guests</p>
-        <Link href={`/packages/${id}/book`} className="inline-block rounded-lg bg-primary px-5 py-3 text-primary-foreground">
-          Book This Package
-        </Link>
+        <BookButton packageId={id} />
       </div>
 
       <section>
