@@ -20,7 +20,13 @@ async function CustomerShell({ children }: { children: React.ReactNode }) {
 
 export default function CustomerLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Suspense fallback={<div className="min-h-screen animate-pulse bg-background p-8" />}>
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-background p-8">
+          <div className="h-14 animate-pulse rounded-xl border border-accent/20 bg-primary/10" />
+        </div>
+      }
+    >
       <CustomerShell>{children}</CustomerShell>
     </Suspense>
   );
