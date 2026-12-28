@@ -8,6 +8,7 @@ const links = [
   ["Requests", "/dashboard/manager/bookings"],
   ["Events", "/dashboard/manager/events"],
   ["Payments", "/dashboard/manager/payments"],
+  ["Profile", "/dashboard/manager/profile"],
 ];
 
 async function ManagerShell({ children }: { children: React.ReactNode }) {

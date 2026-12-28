@@ -7,6 +7,7 @@ const links = [
   ["Explore Packages", "/dashboard/customer/packages"],
   ["My Bookings", "/dashboard/customer/bookings"],
   ["Payments", "/dashboard/customer/payments"],
+  ["Profile", "/dashboard/customer/profile"],
 ];
 
 async function CustomerShell({ children }: { children: React.ReactNode }) {

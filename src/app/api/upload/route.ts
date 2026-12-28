@@ -3,7 +3,7 @@ import { auth } from "@/lib/auth";
 
 export async function POST(req: Request) {
   const session = await auth.api.getSession({ headers: await headers() });
-  if (!session || !["manager", "admin"].includes(session.user.role as string)) {
+  if (!session) {
     return Response.json({ message: "Not allowed" }, { status: 401 });
   }
   const file = (await req.formData()).get("image");
