@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { Footer } from "@/components/shared/Footer";
 import { Navbar } from "@/components/shared/Navbar";
+import { Assistant } from "@/features/chat/Assistant";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -14,6 +15,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       </Suspense>
       <main className="min-h-screen bg-background text-foreground">{children}</main>
       <Footer />
+      <Assistant/>
     </>
   );
 }

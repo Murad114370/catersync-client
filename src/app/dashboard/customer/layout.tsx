@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { DashboardShell } from "@/features/dashboard/DashboardShell";
 import { requireUser } from "@/lib/guard";
+import { Assistant } from "@/features/chat/Assistant";
 
 const links = [
   ["Overview", "/dashboard/customer"],
@@ -15,6 +16,7 @@ async function CustomerShell({ children }: { children: React.ReactNode }) {
   return (
     <DashboardShell links={links} name={user.name} image={user.image}>
       {children}
+      <Assistant/>
     </DashboardShell>
   );
 }
