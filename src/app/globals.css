@@ -136,6 +136,7 @@
 
   html {
     @apply font-sans;
+    scroll-behavior: smooth;
   }
 
   h1,
@@ -154,4 +155,8 @@
   [data-slot="button"][data-variant="default"]:hover {
     background-color: #c99634;
   }
+}
+
+html {
+  scroll-behavior: smooth;
 }
