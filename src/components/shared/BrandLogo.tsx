@@ -49,14 +49,17 @@ export function BrandLogo({ variant = "default" }: BrandLogoProps) {
       </span>
 
       <span className="flex flex-col leading-none">
-        <span className="font-serif text-[20px] font-bold tracking-tight">
-          Cater<span className="font-normal text-[#B88628]">Sync</span>
+        <span className="font-heading text-[20px] font-bold tracking-tight">
+          Cater
+          <span
+            className={`font-normal ${
+              isOnDark ? "text-[#E6BA5A]" : "text-[#B88628]"
+            }`}
+          >
+            Sync
+          </span>
         </span>
-        <span
-          className={`mt-1 h-[1.5px] w-0 transition-all duration-300 ease-out group-hover:w-full ${
-            isOnDark ? "bg-[#D8A643]" : "bg-[#D8A643]"
-          }`}
-        />
+        <span className="mt-1 h-[1.5px] w-0 bg-[#D8A643] transition-all duration-300 ease-out group-hover:w-full" />
       </span>
     </motion.span>
   );

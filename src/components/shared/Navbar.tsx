@@ -191,7 +191,7 @@ export function Navbar() {
                       type="button"
                       onClick={logout}
                       role="menuitem"
-                      className="mt-0.5 flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm text-red-600 transition hover:bg-red-50"
+                      className="mt-0.5 flex w-full items-center gap-2.5 rounded-lg bg-transparent px-3 py-2 text-left text-sm text-red-600 transition hover:bg-red-50"
                     >
                       <LogOut size={16} />
                       Logout
@@ -209,7 +209,7 @@ export function Navbar() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          className="grid size-10 place-items-center rounded-lg border border-slate-200 text-[#1B2E40] md:hidden"
+          className="grid size-10 place-items-center rounded-lg border border-slate-200 bg-white text-[#1B2E40] hover:bg-slate-50 md:hidden"
         >
           {mobileOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
@@ -255,7 +255,7 @@ export function Navbar() {
                     </Link>
                     <Link
                       href="/register"
-                      className="rounded-lg bg-[#D8A643] px-4 py-2.5 text-center text-sm font-semibold text-[#1B2E40]"
+                      className="rounded-lg bg-[#D8A643] px-4 py-2.5 text-center text-sm font-semibold text-[#1B2E40] transition hover:bg-[#C99634]"
                     >
                       Book Now
                     </Link>
@@ -296,7 +296,7 @@ export function Navbar() {
                     <button
                       type="button"
                       onClick={logout}
-                      className="flex items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-red-600 hover:bg-red-50"
+                      className="flex items-center gap-2 rounded-lg bg-transparent px-3 py-2 text-left text-sm font-medium text-red-600 hover:bg-red-50"
                     >
                       <LogOut size={16} />
                       Logout

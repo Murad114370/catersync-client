@@ -36,7 +36,9 @@ export default async function PackagesPage({ searchParams }: { searchParams: Pro
           <option value="price_asc">Price: Low to High</option>
           <option value="price_desc">Price: High to Low</option>
         </select>
-        <button className="rounded-lg bg-primary py-2 text-primary-foreground">Apply</button>
+        <button className="rounded-lg bg-accent py-2 font-medium text-accent-foreground transition hover:bg-[#C99634]">
+          Apply
+        </button>
         <Link href="/packages" className="py-2 underline">Clear filters</Link>
       </form>
 

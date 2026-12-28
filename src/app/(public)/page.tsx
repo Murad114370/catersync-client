@@ -3,6 +3,7 @@ import { Reveal } from "@/components/shared/Reveal";
 import { PackageCard } from "@/features/packages/components/PackageCard";
 import { HeroEventTicker } from "@/components/shared/HeroEventTicker";
 import type { Category, Package } from "@/features/packages/types";
+import { Button } from "@/components/ui/button";
 
 // export const dynamic = "force-dynamic";
 
@@ -57,13 +58,13 @@ export default async function HomePage() {
                         <div className="flex flex-wrap gap-3">
                             <Link
                                 href="/packages"
-                                className="rounded-lg bg-primary px-5 py-3 text-primary-foreground"
+                                className="inline-flex items-center justify-center rounded-lg bg-accent px-5 py-3 font-medium text-accent-foreground transition hover:bg-[#C99634]"
                             >
                                 Explore Catering Services
                             </Link>
                             <Link
                                 href="/contact"
-                                className="rounded-lg border border-primary px-5 py-3 text-primary"
+                                className="inline-flex items-center justify-center rounded-lg border border-primary px-5 py-3 font-medium text-primary transition hover:bg-primary/5"
                             >
                                 Become a Catering Partner
                             </Link>
@@ -150,7 +151,12 @@ export default async function HomePage() {
 
             <section className={`${section} text-center`}>
                 <h2 className={title}>Run a catering business?</h2>
-                <Link href="/contact" className="rounded-lg bg-primary px-5 py-3 text-primary-foreground">Join as a Partner</Link>
+                <Link
+                    href="/contact"
+                    className="inline-flex items-center justify-center rounded-lg bg-accent px-5 py-3 font-medium text-accent-foreground transition hover:bg-[#C99634]"
+                >
+                    Join as a Partner
+                </Link>
             </section>
         </>
     );

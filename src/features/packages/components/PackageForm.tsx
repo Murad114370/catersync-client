@@ -80,7 +80,13 @@ export function PackageForm({ initial }: { initial?: EditablePackage }) {
       <input type="file" accept="image/*" onChange={(e) => upload(e.target.files?.[0], (url) => setImages((l) => [...l, url].slice(-6)))} />
       <div className="flex flex-wrap gap-2">
         {images.map((src) => (
-          <button type="button" key={src} title="Remove" onClick={() => setImages(images.filter((x) => x !== src))}>
+          <button
+            type="button"
+            key={src}
+            title="Remove"
+            onClick={() => setImages(images.filter((x) => x !== src))}
+            className="bg-transparent p-0 hover:bg-transparent"
+          >
             <img src={src} alt="Package" className="size-20 rounded-lg object-cover" />
           </button>
         ))}
@@ -96,11 +102,28 @@ export function PackageForm({ initial }: { initial?: EditablePackage }) {
           </select>
           <input type="file" accept="image/*" onChange={(e) => upload(e.target.files?.[0], (url) => setItem(i, { image: url }))} />
           {m.image && <img src={m.image} alt={m.name} className="size-16 rounded object-cover" />}
-          {items.length > 1 && <button type="button" onClick={() => setItems(items.filter((_, n) => n !== i))} className="text-red-700">Remove item</button>}
+          {items.length > 1 && (
+            <button
+              type="button"
+              onClick={() => setItems(items.filter((_, n) => n !== i))}
+              className="bg-transparent text-red-700 hover:bg-transparent hover:underline"
+            >
+              Remove item
+            </button>
+          )}
         </fieldset>
       ))}
-      <button type="button" onClick={() => setItems([...items, emptyItem])} className="underline">+ Add menu item</button>
-      <button disabled={busy} className="block w-full rounded-lg bg-primary py-2 text-primary-foreground disabled:opacity-60">
+      <button
+        type="button"
+        onClick={() => setItems([...items, emptyItem])}
+        className="bg-transparent underline hover:bg-transparent"
+      >
+        + Add menu item
+      </button>
+      <button
+        disabled={busy}
+        className="block w-full rounded-lg bg-accent py-2 font-medium text-accent-foreground transition hover:bg-[#C99634] disabled:opacity-60"
+      >
         {busy ? "Please wait..." : "Save Package"}
       </button>
     </form>

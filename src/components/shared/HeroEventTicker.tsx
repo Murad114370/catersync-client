@@ -21,10 +21,13 @@ export function HeroEventTicker() {
   }, []);
 
   return (
-    <div className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-neutral-950/75 px-3 py-1.5 text-xs font-medium text-white shadow-sm backdrop-blur-md">
-      <span className="size-1.5 rounded-full bg-rose-400" aria-hidden="true" />
-      <span className="text-white/70">Curated for</span>
-      <span className="relative h-4 min-w-[118px] overflow-hidden">
+    <div className="inline-flex items-center gap-2 rounded-lg border border-accent/40 bg-primary/85 px-3 py-1.5 text-xs font-medium text-white shadow-sm backdrop-blur-md">
+      <span
+        className="size-1.5 rounded-full bg-accent"
+        aria-hidden="true"
+      />
+      <span className="text-white/75">Curated for</span>
+      <span className="relative h-4 min-w-[132px] overflow-hidden">
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={ITEMS[index]}
@@ -32,7 +35,7 @@ export function HeroEventTicker() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -12, opacity: 0 }}
             transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-0 flex items-center font-semibold text-white"
+            className="absolute inset-0 flex items-center font-semibold text-[#F4DDA0]"
           >
             {ITEMS[index]}
           </motion.span>

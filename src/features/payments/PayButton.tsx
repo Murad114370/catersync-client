@@ -22,7 +22,12 @@ export function PayButton({ bookingId }: { bookingId: string }) {
   }
 
   return (
-    <button onClick={pay} disabled={loading} className="rounded-lg bg-primary px-5 py-2 text-primary-foreground disabled:opacity-60">
+    <button
+      type="button"
+      onClick={pay}
+      disabled={loading}
+      className="rounded-lg bg-accent px-5 py-2 font-medium text-accent-foreground transition hover:bg-[#C99634] disabled:opacity-60"
+    >
       {loading ? "Redirecting..." : "Pay Now"}
     </button>
   );

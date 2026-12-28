@@ -5,10 +5,14 @@ import { Navbar } from "@/components/shared/Navbar";
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <Suspense fallback={<div className="h-18 border-b bg-background" />}>
+      <Suspense
+        fallback={
+          <div className="h-18 animate-pulse border-b border-accent/20 bg-primary/10" />
+        }
+      >
         <Navbar />
       </Suspense>
-      <main className="min-h-screen">{children}</main>
+      <main className="min-h-screen bg-background text-foreground">{children}</main>
       <Footer />
     </>
   );

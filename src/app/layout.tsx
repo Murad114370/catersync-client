@@ -7,16 +7,17 @@ const heading = Fraunces({ subsets: ["latin"], variable: "--font-fraunces" });
 const body = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
 
 export const metadata: Metadata = {
-  title: "CaterSync",
-  description: "Catering service management platform",
+  title: "CaterSync | Catering Service Management Platform",
+  description:
+    "Explore catering packages, customize menus, track event progress, and pay after service completion.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${heading.variable} ${body.variable}`}>
-      <body className="font-sans antialiased">
+      <body className="min-h-screen bg-white font-sans text-[#1B2E40] antialiased">
         {children}
-        <Toaster richColors position="top-center" />
+        <Toaster richColors position="top-center" duration={3500} />
       </body>
     </html>
   );

@@ -6,16 +6,30 @@ import { useApi } from "@/hooks/useApi";
 export default function ManagerOverview() {
   const { data, error } = useApi<Booking[]>("/api/bookings");
   const packages = useApi<unknown[]>("/api/packages/mine?limit=24");
-  if (error) return <p>{error}</p>;
-  if (!data || !packages.data) return <p className="animate-pulse">Loading...</p>;
+  if (error) return <p className="text-sm text-destructive">{error}</p>;
+  if (!data || !packages.data) {
+    return <p className="animate-pulse text-sm text-muted-foreground">Loading...</p>;
+  }
+
   const count = (s: string) => data.filter((b) => b.status === s).length;
+  const stats = [
+    ["Packages", packages.data.length],
+    ["Requests", data.length],
+    ["Confirmed", count("confirmed")],
+    ["Completed", count("completed")],
+  ] as const;
 
   return (
     <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-      {[["Packages", packages.data.length], ["Requests", data.length], ["Confirmed", count("confirmed")], ["Completed", count("completed")]].map(([label, value]) => (
-        <div key={label} className="rounded-xl border bg-white p-4">
-          <p>{label}</p>
-          <p className="text-2xl font-bold text-primary">{value}</p>
+      {stats.map(([label, value]) => (
+        <div
+          key={label}
+          className="rounded-xl border border-accent/40 bg-card p-4 text-card-foreground shadow-xs"
+        >
+          <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+            {label}
+          </p>
+          <p className="mt-1 font-heading text-2xl font-bold text-primary">{value}</p>
         </div>
       ))}
     </div>
