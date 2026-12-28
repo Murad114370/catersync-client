@@ -1,12 +1,10 @@
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { jwt } from "better-auth/plugins";
-import { MongoClient } from "mongodb";
-
-const client = new MongoClient(process.env.MONGODB_URI!);
+import { mongoClient } from "./mongodb";
 
 export const auth = betterAuth({
-  database: mongodbAdapter(client.db('catersync')),
+  database: mongodbAdapter(mongoClient.db('catersync')),
   emailAndPassword: { enabled: true, minPasswordLength: 8 },
   socialProviders: {
     google: {
