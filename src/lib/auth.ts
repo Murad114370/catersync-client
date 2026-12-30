@@ -3,10 +3,24 @@ dns.setServers(['8.8.8.8', '8.8.4.4']);
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { jwt } from "better-auth/plugins";
-import { mongoClient } from "./mongodb";
+import { MongoClient } from 'mongodb';
+// import { mongoClient } from "./mongodb";
+const uri = process.env.MONGODB_URI!;
+
+if (!uri) {
+  throw new Error("Missing MONGO_URI environment variable");
+}
+
+const client = new MongoClient(uri, {
+  maxPoolSize: 10,
+});
+
+const clientPromise = client.connect();
+
+const db = (await clientPromise).db("catersync");
 
 export const auth = betterAuth({
-  database: mongodbAdapter(mongoClient.db('catersync')),
+  database: mongodbAdapter(db,{client}),
   emailAndPassword: { enabled: true, minPasswordLength: 8 },
   socialProviders: {
     google: {
