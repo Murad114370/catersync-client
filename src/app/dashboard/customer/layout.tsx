@@ -1,3 +1,5 @@
+import dns from 'node:dns';
+dns.setServers(['8.8.8.8', '8.8.4.4']);
 import { Suspense } from "react";
 import { DashboardShell } from "@/features/dashboard/DashboardShell";
 import { requireUser } from "@/lib/guard";
