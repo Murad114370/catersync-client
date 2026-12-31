@@ -2,7 +2,7 @@
 
 Catering service management platform where customers book packages and pay after the event.
 
-**Live:** https://your-client.vercel.app
+**Live:** https://catersync-client.vercel.app
 
 ## Features
 - Customer, Manager and Admin dashboards
