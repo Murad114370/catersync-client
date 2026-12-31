@@ -16,7 +16,6 @@
 - [Key Features](#key-features)
 - [Booking Flow](#booking-flow)
 - [Tech Stack](#tech-stack)
-- [Screenshots](#screenshots)
 - [Getting Started](#getting-started)
 - [Environment Variables](#environment-variables)
 - [Available Scripts](#available-scripts)
@@ -32,9 +31,9 @@
 | Resource | Link |
 |---|---|
 | Live website | https://catersync-client.vercel.app |
-| Client repository | `<CLIENT_REPO_URL>` |
-| Server repository | `<SERVER_REPO_URL>` |
-| Server API | `<SERVER_LIVE_URL>` |
+| Client repository | https://github.com/Murad114370/catersync-client |
+| Server repository | https://github.com/Murad114370/catersync-server |
+| Server API | https://catersync-server.vercel.app |
 
 ---
 
@@ -103,19 +102,6 @@ The platform has three roles, each with its own protected dashboard:
 | Backend | Express.js REST API (separate repository) |
 | Hosting | Vercel |
 
----
-
-## Screenshots
-
-> Add screenshots to a `docs/screenshots` folder and reference them here.
-
-| Home | Packages |
-|---|---|
-| ![Packages](docs/screenshots/packages.png) |
-
-| Customer Dashboard | Admin Dashboard |
-|---|---|
-| ![Customer Dashboard](docs/screenshots/customer-dashboard.png) | ![Admin Dashboard](docs/screenshots/admin-dashboard.png) |
 
 ---
 
