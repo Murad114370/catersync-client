@@ -144,9 +144,6 @@ Create a `.env.local` file in the project root. Use `.env.example` as the refere
 | `BETTER_AUTH_URL` | Public URL of this app (`http://localhost:3000` locally) |
 | `NEXT_PUBLIC_API_URL` | Base URL of the CaterSync server API |
 
-Add any other keys your setup needs (for example Stripe or Gemini) by following `.env.example`.
-
-> Never commit `.env.local`. Only `.env.example`, with empty values, belongs in the repository.
 
 ---
 
